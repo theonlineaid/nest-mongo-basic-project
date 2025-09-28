@@ -1,4 +1,5 @@
-import { IsNotEmpty, IsString, Max, Min } from "class-validator";
+import { Exclude } from "class-transformer";
+import { IsNotEmpty, IsString, MaxLength, Min, MinLength } from "class-validator";
 
 export class RegisterDto {
     @IsString()
@@ -13,8 +14,9 @@ export class RegisterDto {
 
     @IsNotEmpty()
     @IsString()
-    @Min(8)
-    @Max(12)
-    password: string;   
+    @MinLength(8, { message: 'Password must not be less than 8 characters' })
+    @MaxLength(12, { message: 'Password must not be greater than 12 characters' })
+    @Exclude()
+    password: string;
     // role: string;
 }

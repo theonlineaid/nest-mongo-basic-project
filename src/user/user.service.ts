@@ -36,4 +36,26 @@ export class UserService {
         }
 
     }
+
+
+    async getUserById(id: string) {
+        return this.userModel.findById(id).select('+refreshToken');
+    }
+
+
+    async findByUsername(username: string): Promise<User | null> {
+        return this.userModel.findOne({ username }).select('+password');
+    }
+
+    async updateRefreshToken(userId: string, refreshToken: string) {
+        await this.userModel.findByIdAndUpdate(userId, { refreshToken });
+    }
+
+    async logout(userId: string) {
+        // Remove refresh token from DB
+        await this.userModel.updateOne(
+            { _id: userId },
+            { $unset: { refreshToken: 1 } }  // or store a blacklist instead
+        );
+    }
 }
